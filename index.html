@@ -1,0 +1,2904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Infinity S 7 — النموذج البصري التفاعلي</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 32' fill='none'%3E%3Crect width='60' height='32' rx='8' fill='%2303060e'/%3E%3Cpath d='M15 24C9 24 5 20.5 5 16C5 11.5 9 8 15 8C23 8 27 16 30 16C33 16 37 8 45 8C51 8 55 11.5 55 16C55 20.5 51 24 45 24C37 24 33 16 30 16C27 16 23 24 15 24Z' stroke='%2300e5ff' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+/* =========================================================
+   INFINITY S 7 — VISUAL PROTOTYPE DESIGN SYSTEM
+   Principles: Speed · Future · Stability · Modern Design
+   Founder: Muhyiddin
+   ========================================================= */
+:root {
+  --bg-void: #03060e;
+  --bg-deep: #060b19;
+  --surface-glass: rgba(10, 18, 38, 0.62);
+  --surface-elevated: rgba(10, 19, 40, 0.84);
+  --surface-solid: #0a1226;
+  --surface-chip: rgba(255, 255, 255, 0.055);
+  --surface-chip-hover: rgba(255, 255, 255, 0.11);
+
+  --border-subtle: rgba(148, 197, 255, 0.15);
+  --border-strong: rgba(56, 189, 248, 0.38);
+
+  --accent-blue: #2962ff;
+  --accent-cyan: #00e5ff;
+  --accent-violet: #7c3aed;
+
+  --accent-main: #00e5ff;
+  --accent-secondary: #2962ff;
+  --accent-glow: rgba(0, 229, 255, 0.24);
+  --accent-soft: rgba(0, 229, 255, 0.11);
+
+  --text-primary: #eef6ff;
+  --text-secondary: #98b0d4;
+  --text-muted: #6780a8;
+
+  --ok: #2de2a6;
+  --warn: #fbbf24;
+
+  --blur-strong: 22px;
+  --blur-soft: 12px;
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 13px;
+  --radius-pill: 999px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 280ms;
+
+  --shadow-float: 0 24px 70px rgba(0, 0, 0, 0.62);
+  --shadow-glow: 0 0 28px var(--accent-glow);
+  --font-ar: "IBM Plex Sans Arabic", "SF Pro Arabic", "Geeza Pro", "Segoe UI", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-tech: "Space Grotesk", "SF Pro Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* Accent themes */
+[data-accent="blue"] {
+  --accent-main: #4c8dff;
+  --accent-secondary: #00e5ff;
+  --accent-glow: rgba(76, 141, 255, 0.32);
+  --accent-soft: rgba(76, 141, 255, 0.14);
+  --border-strong: rgba(76, 141, 255, 0.44);
+}
+[data-accent="violet"] {
+  --accent-main: #a78bfa;
+  --accent-secondary: #2962ff;
+  --accent-glow: rgba(167, 139, 250, 0.28);
+  --accent-soft: rgba(167, 139, 250, 0.14);
+  --border-strong: rgba(167, 139, 250, 0.42);
+}
+
+/* REAL ECO / LOW-EFFECTS MODE (100% opaque cosmic panels, zero blur bleed) */
+[data-eco="true"] {
+  --blur-strong: 0px;
+  --blur-soft: 0px;
+  --surface-glass: #070e1f;
+  --surface-elevated: #091226;
+  --border-subtle: rgba(148, 197, 255, 0.22);
+  --dur-fast: 70ms;
+  --dur-med: 90ms;
+  --shadow-glow: none;
+  --shadow-float: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Sleek dark cosmic scrollbars (eliminates bright white RTL scrollbar) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 197, 255, 0.24) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 197, 255, 0.22);
+  border-radius: 99px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.42);
+}
+
+/* Native touch scrolling look inside iPhone frame */
+.studio-shell[data-device="iphone"] .workspace,
+.studio-shell[data-device="iphone"] .win-body {
+  scrollbar-width: none;
+}
+.studio-shell[data-device="iphone"] .workspace::-webkit-scrollbar,
+.studio-shell[data-device="iphone"] .win-body::-webkit-scrollbar {
+  display: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-ar);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.tech {
+  font-family: var(--font-tech);
+  letter-spacing: 0.04em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   OUTER PREVIEW STUDIO BAR (Switches Desktop / iPhone / Eco)
+   ========================================================= */
+.studio-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(41, 98, 255, 0.14), transparent 55%),
+    #02040a;
+}
+
+.studio-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(148, 197, 255, 0.12);
+  background: rgba(3, 6, 14, 0.92);
+  z-index: 900;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.studio-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.studio-brand strong {
+  color: var(--text-primary);
+  font-family: var(--font-tech);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.studio-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-main);
+  box-shadow: 0 0 10px var(--accent-main);
+}
+
+.studio-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.seg-group {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  gap: 2px;
+}
+
+.seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.seg-btn:hover {
+  color: var(--text-primary);
+}
+
+.seg-btn.active {
+  background: linear-gradient(135deg, rgba(41, 98, 255, 0.35), rgba(0, 229, 255, 0.22));
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.studio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  transition: all var(--dur-fast) var(--ease);
+}
+
+.studio-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.studio-pill.eco-on {
+  border-color: rgba(45, 226, 166, 0.45);
+  background: rgba(45, 226, 166, 0.12);
+  color: var(--ok);
+}
+
+/* Stage that holds Desktop or iPhone frame */
+.studio-stage {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.os-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-void);
+  transition: width 360ms var(--ease), height 360ms var(--ease), border-radius 360ms var(--ease), box-shadow 360ms var(--ease);
+}
+
+/* Simulated iPhone 16 Pro Frame on desktop stage */
+.studio-shell[data-device="iphone"] .studio-stage {
+  padding: 18px 12px;
+}
+
+.studio-shell[data-device="iphone"] .os-frame {
+  width: 390px;
+  height: min(790px, 100%);
+  max-width: 100%;
+  border-radius: 50px;
+  border: 8px solid #161d2e;
+  box-shadow:
+    0 0 0 1px rgba(148, 197, 255, 0.22),
+    0 35px 90px rgba(0, 0, 0, 0.85),
+    0 0 60px rgba(41, 98, 255, 0.14);
+}
+
+/* Phone Dynamic Island & Home Bar (visible only in iPhone mode) */
+.ios-chrome-top, .ios-home-bar {
+  display: none;
+}
+
+.studio-shell[data-device="iphone"] .ios-chrome-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  z-index: 420;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px;
+  pointer-events: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dynamic-island {
+  width: 112px;
+  height: 30px;
+  border-radius: 20px;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 10px;
+}
+
+.island-lens {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2962ff, #061024 65%);
+  box-shadow: inset 0 0 2px rgba(0, 229, 255, 0.6);
+}
+
+.ios-status-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.studio-shell[data-device="iphone"] .ios-home-bar {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 132px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(238, 246, 255, 0.48);
+  z-index: 430;
+  display: block;
+  pointer-events: none;
+}
+
+/* =========================================================
+   COSMIC LIVING BACKGROUND (GPU-friendly, stops in Eco Mode)
+   ========================================================= */
+.cosmic-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 42%, #07142e 0%, #040814 52%, #02040a 100%);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.42;
+  will-change: transform;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 44vw;
+  height: 44vw;
+  max-width: 560px;
+  max-height: 560px;
+  top: -12%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(41, 98, 255, 0.55), transparent 68%);
+}
+
+.orb-2 {
+  width: 38vw;
+  height: 38vw;
+  max-width: 480px;
+  max-height: 480px;
+  bottom: -14%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.36), transparent 68%);
+  animation-delay: -7s;
+  animation-duration: 26s;
+}
+
+.orb-3 {
+  width: 28vw;
+  height: 28vw;
+  max-width: 360px;
+  max-height: 360px;
+  top: 44%;
+  left: 36%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.2), transparent 70%);
+  animation-delay: -13s;
+  animation-duration: 30s;
+}
+
+.horizon-arc {
+  position: absolute;
+  bottom: -36%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150%;
+  height: 55%;
+  border-radius: 50%;
+  border-top: 1px solid rgba(0, 229, 255, 0.16);
+  background: radial-gradient(ellipse at 50% 0%, rgba(0, 229, 255, 0.08), transparent 60%);
+}
+
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(28px, -22px, 0) scale(1.08); }
+}
+
+[data-eco="true"] .orb {
+  animation: none !important;
+  filter: none;
+  opacity: 0.14;
+}
+
+[data-eco="true"] .horizon-arc {
+  opacity: 0.35;
+}
+
+/* =========================================================
+   WELCOME / BOOT SCREEN
+   ========================================================= */
+.welcome-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 22px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 42%, rgba(8, 20, 48, 0.88), rgba(2, 4, 10, 0.98) 72%);
+  backdrop-filter: blur(var(--blur-strong));
+  -webkit-backdrop-filter: blur(var(--blur-strong));
+  transition: opacity 420ms var(--ease), transform 420ms var(--ease);
+}
+
+.welcome-screen.leaving {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.welcome-emblem {
+  position: relative;
+  width: 156px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.welcome-halo {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow), transparent 68%);
+  animation: pulseHalo 4.2s ease-in-out infinite;
+}
+
+@keyframes pulseHalo {
+  0%, 100% { opacity: 0.65; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+.infinity-stroke {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 0;
+  animation: flowEnergy 5s linear infinite;
+}
+
+@keyframes flowEnergy {
+  0% { stroke-dashoffset: 520; }
+  100% { stroke-dashoffset: 0; }
+}
+
+[data-eco="true"] .welcome-halo,
+[data-eco="true"] .infinity-stroke,
+[data-eco="true"] .core-ring-spin,
+[data-eco="true"] .core-ring-spin-rev,
+[data-eco="true"] .pulse-ring {
+  animation: none !important;
+}
+
+.welcome-title {
+  font-family: var(--font-tech);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f4f9ff;
+  text-shadow: 0 0 32px rgba(0, 229, 255, 0.25);
+  direction: ltr;
+}
+
+.welcome-version {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--accent-main);
+  letter-spacing: 0.04em;
+}
+
+.welcome-sub {
+  margin-top: 12px;
+  max-width: 440px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.principles-row {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.principle-chip {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-chip);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.welcome-cta {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 28px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--accent-secondary), var(--accent-main));
+  color: #030816;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 10px 30px rgba(0, 229, 255, 0.28);
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.welcome-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(0, 229, 255, 0.42);
+}
+
+.welcome-cta:active {
+  transform: scale(0.97);
+}
+
+.welcome-founder {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   ORBITAL TOP BAR (Unique floating capsule, NOT Win/macOS)
+   ========================================================= */
+.orbital-topbar {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 140;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.studio-shell[data-device="iphone"] .orbital-topbar {
+  top: 52px;
+  left: 14px;
+  right: 14px;
+}
+
+.studio-shell[data-device="iphone"] .top-capsule {
+  height: 36px;
+  padding: 0 11px;
+  gap: 7px;
+}
+
+.studio-shell[data-device="iphone"] .top-capsule-hide-ios,
+.studio-shell[data-device="iphone"] #topClock {
+  display: none;
+}
+
+.top-capsule {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(var(--blur-soft));
+  -webkit-backdrop-filter: blur(var(--blur-soft));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.top-brand-name {
+  font-family: var(--font-tech);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  direction: ltr;
+}
+
+.top-ver {
+  color: var(--accent-main);
+  font-family: var(--font-tech);
+  font-weight: 600;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+}
+
+.top-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.top-action-btn:hover {
+  background: var(--surface-chip-hover);
+  color: var(--text-primary);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+}
+
+.status-dot.eco {
+  background: var(--ok);
+}
+
+/* =========================================================
+   HOME WORKSPACE — INFINITY CORE & COMMAND PORTAL
+   ========================================================= */
+.workspace {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 24px 86px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: opacity var(--dur-med) var(--ease);
+}
+
+.studio-shell[data-device="iphone"] .workspace {
+  justify-content: flex-start;
+  padding: 98px 16px 104px;
+}
+
+/* Interactive Infinity Core centerpiece */
+.core-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.studio-shell[data-device="iphone"] .core-stage {
+  margin-bottom: 14px;
+}
+
+.core-button {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-med) var(--ease);
+}
+
+.studio-shell[data-device="iphone"] .core-button {
+  width: 96px;
+  height: 96px;
+}
+
+.core-button:hover {
+  transform: scale(1.05);
+}
+
+.core-button:active {
+  transform: scale(0.96);
+}
+
+.core-ambient {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 66%);
+  pointer-events: none;
+}
+
+.core-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.core-ring-spin {
+  transform-origin: 50% 50%;
+  animation: spinSlow 24s linear infinite;
+}
+
+.core-ring-spin-rev {
+  transform-origin: 50% 50%;
+  animation: spinSlow 34s linear infinite reverse;
+}
+
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+.core-center-disc {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.16), rgba(8, 18, 42, 0.85) 68%);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 12px rgba(255, 255, 255, 0.14), 0 0 28px var(--accent-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(var(--blur-soft));
+  -webkit-backdrop-filter: blur(var(--blur-soft));
+}
+
+.studio-shell[data-device="iphone"] .core-center-disc {
+  width: 54px;
+  height: 54px;
+}
+
+.core-greeting {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.core-greeting h1 {
+  font-size: clamp(19px, 2.2vw, 24px);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.core-greeting p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* =========================================================
+   SMART COMMAND BAR (Centerpiece Portal)
+   ========================================================= */
+.command-portal {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  z-index: 60;
+}
+
+.command-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 14px;
+  border-radius: var(--radius-xl);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(var(--blur-strong));
+  -webkit-backdrop-filter: blur(var(--blur-strong));
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.command-input-wrap:focus-within {
+  border-color: var(--border-strong);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5), 0 0 0 3px var(--accent-soft);
+}
+
+.command-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.command-input::placeholder {
+  color: var(--text-muted);
+}
+
+.kbd-hint {
+  font-family: var(--font-tech);
+  font-size: 11px;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 2px 7px;
+  background: rgba(255, 255, 255, 0.03);
+  direction: ltr;
+  flex-shrink: 0;
+}
+
+.studio-shell[data-device="iphone"] .kbd-hint {
+  display: none;
+}
+
+.command-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(var(--blur-strong));
+  -webkit-backdrop-filter: blur(var(--blur-strong));
+  box-shadow: var(--shadow-float);
+}
+
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-align: right;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.cmd-item:hover,
+.cmd-item.selected {
+  background: var(--accent-soft);
+}
+
+.cmd-item-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cmd-item-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--surface-chip);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-main);
+  flex-shrink: 0;
+}
+
+.cmd-item strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.cmd-item small {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.cmd-tag {
+  font-size: 11px;
+  color: var(--accent-main);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   SPATIAL ORBITAL MODULE CARDS (Original Launcher)
+   Zero blur on individual cards -> ultra smooth on iPhone GPU!
+   ========================================================= */
+.modules-grid {
+  margin-top: 22px;
+  width: 100%;
+  max-width: 680px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.studio-shell[data-device="iphone"] .modules-grid {
+  margin-top: 14px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.module-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 15px;
+  border-radius: var(--radius-lg);
+  background: rgba(12, 22, 46, 0.56);
+  border: 1px solid var(--border-subtle);
+  text-align: right;
+  transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+
+.studio-shell[data-device="iphone"] .module-card {
+  min-height: 82px;
+  gap: 6px;
+  padding: 11px 12px;
+  border-radius: 18px;
+}
+
+.studio-shell[data-device="iphone"] .module-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+}
+
+.module-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  background: rgba(14, 28, 58, 0.72);
+}
+
+.module-card:active {
+  transform: scale(0.97);
+}
+
+.module-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, rgba(41, 98, 255, 0.24), rgba(0, 229, 255, 0.08));
+  border: 1px solid rgba(0, 229, 255, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-main);
+}
+
+.module-card strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.module-card small {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* Mobile-only quick status card */
+.ios-quick-row {
+  display: none;
+  width: 100%;
+  margin-top: 14px;
+  gap: 10px;
+}
+
+.studio-shell[data-device="iphone"] .ios-quick-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 10px;
+}
+
+.studio-shell[data-device="iphone"] .ios-stat-card {
+  padding: 9px 12px;
+  border-radius: 15px;
+}
+
+.studio-shell[data-device="iphone"] .workspace {
+  padding: 96px 14px 90px;
+}
+
+.studio-shell[data-device="iphone"] .core-stage {
+  margin-bottom: 10px;
+}
+
+.studio-shell[data-device="iphone"] .core-button {
+  width: 78px;
+  height: 78px;
+}
+
+.studio-shell[data-device="iphone"] .core-center-disc {
+  width: 44px;
+  height: 44px;
+}
+
+.studio-shell[data-device="iphone"] .core-center-disc svg {
+  width: 28px;
+  height: 16px;
+}
+
+.studio-shell[data-device="iphone"] .core-greeting {
+  margin-top: 4px;
+}
+
+.studio-shell[data-device="iphone"] .core-greeting h1 {
+  font-size: 18px;
+}
+
+.studio-shell[data-device="iphone"] .core-greeting p {
+  font-size: 12px;
+}
+
+.studio-shell[data-device="iphone"] .command-input-wrap {
+  height: 44px;
+}
+
+.studio-shell[data-device="iphone"] .modules-grid {
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.studio-shell[data-device="iphone"] .module-card {
+  flex-direction: row;
+  align-items: center;
+  min-height: 62px;
+  padding: 10px;
+  gap: 9px;
+  border-radius: 16px;
+}
+
+.studio-shell[data-device="iphone"] .module-card small {
+  display: none;
+}
+
+.studio-shell[data-device="iphone"] .module-card strong {
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.studio-shell[data-device="iphone"].sheet-open .pulse-orb {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.studio-shell[data-device="iphone"] .pulse-orb {
+  width: 48px;
+  height: 48px;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.studio-shell[data-device="iphone"] .win-body {
+  padding: 14px 14px 40px;
+}
+
+.studio-shell[data-device="iphone"] .orbital-rail {
+  bottom: 18px;
+  padding: 6px 8px;
+}
+
+.ios-stat-card {
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(12, 22, 46, 0.56);
+  border: 1px solid var(--border-subtle);
+  text-align: right;
+}
+
+.ios-stat-card span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ios-stat-card strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+/* =========================================================
+   DESKTOP ORBITAL RAIL (Replaces Classic Win/macOS Dock)
+   ========================================================= */
+.orbital-rail {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 160;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(var(--blur-strong));
+  -webkit-backdrop-filter: blur(var(--blur-strong));
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52);
+  max-width: calc(100% - 32px);
+  overflow-x: auto;
+}
+
+.studio-shell[data-device="iphone"] .orbital-rail {
+  bottom: 22px;
+  left: 16px;
+  right: 16px;
+  transform: none;
+  justify-content: space-around;
+  padding: 8px 10px;
+  border-radius: 26px;
+  max-width: none;
+}
+
+.rail-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: all var(--dur-fast) var(--ease);
+  white-space: nowrap;
+}
+
+.studio-shell[data-device="iphone"] .rail-btn {
+  flex-direction: column;
+  height: 48px;
+  min-width: 56px;
+  padding: 0 6px;
+  gap: 2px;
+  border-radius: 16px;
+  font-size: 11px;
+}
+
+.rail-btn:hover {
+  background: var(--surface-chip-hover);
+  color: var(--text-primary);
+}
+
+.rail-btn.running::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--accent-main);
+  box-shadow: 0 0 8px var(--accent-main);
+}
+
+.studio-shell[data-device="iphone"] .rail-btn.running::after {
+  bottom: 2px;
+}
+
+.rail-btn.focused {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.rail-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-subtle);
+  margin: 0 2px;
+}
+
+.studio-shell[data-device="iphone"] .rail-divider {
+  display: none;
+}
+
+/* =========================================================
+   WINDOW ENGINE (GPU translate3d on Desktop, Glass Sheet on iPhone)
+   ========================================================= */
+.windows-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.os-window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  backdrop-filter: blur(var(--blur-strong));
+  -webkit-backdrop-filter: blur(var(--blur-strong));
+  box-shadow: var(--shadow-float), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  will-change: transform;
+  transition: opacity var(--dur-med) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.os-window.active {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-float), 0 0 28px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.os-window.minimized {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.os-window.maximized {
+  top: 64px !important;
+  left: 16px !important;
+  width: calc(100% - 32px) !important;
+  height: calc(100% - 138px) !important;
+  transform: translate3d(0, 0, 0) !important;
+}
+
+/* iPhone GLASS SHEET MODE (completely tailored for touch!) */
+.studio-shell[data-device="iphone"] .os-window {
+  top: auto !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: calc(100% - 96px) !important;
+  transform: translate3d(0, 0, 0) !important;
+  border-radius: 28px 28px 0 0;
+  border-bottom: 0;
+  border-left: 0;
+  border-right: 0;
+  animation: sheetIn 280ms var(--ease);
+}
+
+@keyframes sheetIn {
+  from { transform: translate3d(0, 36px, 0); opacity: 0.4; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+.sheet-grab {
+  display: none;
+  width: 38px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.25);
+  margin: 8px auto 0;
+  flex-shrink: 0;
+}
+
+.studio-shell[data-device="iphone"] .sheet-grab {
+  display: block;
+}
+
+.win-header {
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.025);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.studio-shell[data-device="iphone"] .win-header {
+  height: 52px;
+  cursor: default;
+  padding: 0 16px;
+}
+
+.win-header:active {
+  cursor: grabbing;
+}
+
+.win-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.win-title-icon {
+  color: var(--accent-main);
+  display: flex;
+}
+
+.win-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.win-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-chip);
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  transition: all var(--dur-fast) var(--ease);
+}
+
+.win-btn:hover {
+  background: var(--surface-chip-hover);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.win-btn.close:hover {
+  background: rgba(244, 63, 94, 0.2);
+  color: #fb7185;
+  border-color: rgba(244, 63, 94, 0.35);
+}
+
+.studio-shell[data-device="iphone"] .win-btn.desktop-only {
+  display: none;
+}
+
+.studio-shell[data-device="iphone"] .win-btn.close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.win-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.studio-shell[data-device="iphone"] .win-body {
+  padding: 16px 16px 34px;
+}
+
+.win-resize {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  cursor: nesw-resize;
+  touch-action: none;
+}
+
+.win-resize::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  bottom: 7px;
+  width: 9px;
+  height: 9px;
+  border-left: 2px solid var(--accent-main);
+  border-bottom: 2px solid var(--accent-main);
+  opacity: 0.6;
+  border-radius: 0 0 0 2px;
+}
+
+.os-window.maximized .win-resize,
+.studio-shell[data-device="iphone"] .win-resize {
+  display: none;
+}
+
+/* Reusable inner app UI */
+.app-section-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 13px;
+  margin-bottom: 12px;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.025);
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease);
+}
+
+.file-row:hover {
+  border-color: var(--border-subtle);
+  background: var(--surface-chip-hover);
+}
+
+.file-row.selected {
+  border-color: var(--border-strong);
+  background: var(--accent-soft);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent-secondary), var(--accent-main));
+  color: #030816;
+  font-weight: 700;
+  font-size: 12px;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.btn-primary:active { transform: scale(0.96); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  background: var(--surface-chip);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-primary);
+  transition: all var(--dur-fast) var(--ease);
+}
+
+.btn-ghost:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-chip-hover);
+}
+
+.btn-ghost.active {
+  border-color: var(--border-strong);
+  background: var(--accent-soft);
+  color: var(--accent-main);
+}
+
+.app-input, .app-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(3, 6, 14, 0.55);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  outline: none;
+  font-size: 13px;
+}
+
+.app-input:focus, .app-textarea:focus {
+  border-color: var(--border-strong);
+}
+
+.app-textarea {
+  min-height: 180px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.stats-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.stat-tile {
+  padding: 13px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+}
+
+.stat-tile span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.stat-tile strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 20px;
+  font-family: var(--font-tech);
+  color: var(--accent-main);
+}
+
+.chat-msg {
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 13px;
+  margin-bottom: 8px;
+  max-width: 90%;
+  line-height: 1.55;
+}
+
+.chat-msg.ai {
+  background: var(--accent-soft);
+  border: 1px solid var(--border-subtle);
+  margin-left: auto;
+}
+
+.chat-msg.user {
+  background: rgba(41, 98, 255, 0.28);
+  border: 1px solid rgba(76, 141, 255, 0.35);
+  margin-right: auto;
+}
+
+/* =========================================================
+   INFINITY PULSE — SMART CONTROL CORE (Evolution of Bubble)
+   ========================================================= */
+.pulse-orb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 330;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.28), rgba(41, 98, 255, 0.28) 45%, rgba(6, 12, 28, 0.92));
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px var(--accent-glow), inset 0 1px 10px rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(var(--blur-soft));
+  -webkit-backdrop-filter: blur(var(--blur-soft));
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+  color: #ffffff;
+}
+
+.pulse-orb:active {
+  cursor: grabbing;
+}
+
+.pulse-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-main);
+  opacity: 0.45;
+  animation: pulseRing 3s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.92); opacity: 0.6; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+
+.pulse-badge {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--accent-main);
+  color: #030816;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-tech);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.pulse-hub {
+  position: absolute;
+  z-index: 325;
+  width: min(328px, calc(100% - 28px));
+  padding: 15px;
+  border-radius: 24px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(var(--blur-strong));
+  -webkit-backdrop-filter: blur(var(--blur-strong));
+  box-shadow: var(--shadow-float), 0 0 36px var(--accent-soft);
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.pulse-hub.closed {
+  opacity: 0;
+  transform: scale(0.92) translateY(10px);
+  pointer-events: none;
+}
+
+.pulse-hub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.pulse-hub-head strong {
+  font-family: var(--font-tech);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--accent-main);
+  direction: ltr;
+}
+
+.pulse-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.pulse-tile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 12px;
+  border-radius: 15px;
+  background: var(--surface-chip);
+  border: 1px solid var(--border-subtle);
+  text-align: right;
+  font-size: 12px;
+  transition: all var(--dur-fast) var(--ease);
+}
+
+.pulse-tile:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-chip-hover);
+}
+
+.pulse-tile.active {
+  border-color: var(--border-strong);
+  background: var(--accent-soft);
+  color: var(--accent-main);
+}
+
+.pulse-tile-icon {
+  color: var(--accent-main);
+  display: flex;
+  flex-shrink: 0;
+}
+
+.pulse-tile strong {
+  display: block;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.pulse-tile small {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.pulse-footer-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* Toast */
+.os-toast {
+  position: absolute;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 500;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(var(--blur-soft));
+  -webkit-backdrop-filter: blur(var(--blur-soft));
+  font-size: 12px;
+  color: var(--text-primary);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.studio-shell[data-device="iphone"] .os-toast {
+  top: auto;
+  bottom: 92px;
+  transform: translateX(-50%) translateY(8px);
+}
+
+.os-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.studio-shell[data-device="iphone"] .os-toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 680px) {
+  .modules-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .studio-brand span:last-child {
+    display: none;
+  }
+  .studio-bar {
+    padding: 7px 10px;
+    gap: 6px;
+  }
+  .seg-btn, .studio-pill {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .studio-shell[data-device="iphone"] .studio-stage {
+    padding: 0;
+  }
+  .studio-shell[data-device="iphone"] .os-frame {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    border: 0;
+  }
+  .top-capsule-hide-sm {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="studio-shell" id="studio" data-device="desktop" data-accent="cyan" data-eco="false">
+
+  <!-- ================= PREVIEW STUDIO BAR ================= -->
+  <header class="studio-bar">
+    <div class="studio-brand">
+      <span class="studio-dot"></span>
+      <strong class="tech" dir="ltr" style="display:inline-block">INFINITY S 7</strong>
+      <span>معاينة الهوية التفاعلية</span>
+    </div>
+
+    <div class="studio-controls">
+      <div class="seg-group" role="tablist" aria-label="وضع الجهاز">
+        <button class="seg-btn active" id="btnDesktop" type="button" onclick="setDevice('desktop')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <span>كمبيوتر</span>
+        </button>
+        <button class="seg-btn" id="btnIphone" type="button" onclick="setDevice('iphone')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+          <span>آيفون iOS</span>
+        </button>
+      </div>
+
+      <button class="studio-pill" id="btnEco" type="button" onclick="toggleEcoMode()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+        <span id="ecoLabel">المؤثرات: كاملة</span>
+      </button>
+
+      <button class="studio-pill" type="button" onclick="replayWelcome()">
+        <span>شاشة الترحيب</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= STAGE ================= -->
+  <main class="studio-stage">
+    <div class="os-frame" id="osFrame">
+
+      <!-- Simulated iOS Status Chrome (only visible in iPhone mode) -->
+      <div class="ios-chrome-top">
+        <span class="tech tabular" id="iosClock">09:41</span>
+        <div class="dynamic-island"><span class="island-lens"></span></div>
+        <div class="ios-status-icons">
+          <svg width="14" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1" opacity=".45"/></svg>
+          <svg width="20" height="11" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1" width="19" height="10" rx="2.5"/><rect x="3" y="3" width="13" height="6" rx="1.2" fill="currentColor" stroke="none"/><path d="M22 4.2v3.6" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <!-- Cosmic Background -->
+      <div class="cosmic-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="horizon-arc"></div>
+      </div>
+
+      <!-- ================= 1. WELCOME SCREEN ================= -->
+      <section class="welcome-screen" id="welcomeScreen" aria-label="شاشة الترحيب">
+        <div class="welcome-emblem">
+          <div class="welcome-halo"></div>
+          <svg width="142" height="76" viewBox="0 0 142 76" fill="none">
+            <defs>
+              <linearGradient id="infGrad" x1="0" y1="0" x2="142" y2="76" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2962ff" />
+                <stop offset="50%" stop-color="#00e5ff" />
+                <stop offset="100%" stop-color="#7c3aed" />
+              </linearGradient>
+            </defs>
+            <path d="M36 58C21 58 12 49 12 38C12 27 21 18 36 18C55 18 65 38 71 38C77 38 87 18 106 18C121 18 130 27 130 38C130 49 121 58 106 58C87 58 77 38 71 38C65 38 55 58 36 58Z" stroke="rgba(148,197,255,0.18)" stroke-width="7" stroke-linecap="round"/>
+            <path class="infinity-stroke" d="M36 58C21 58 12 49 12 38C12 27 21 18 36 18C55 18 65 38 71 38C77 38 87 18 106 18C121 18 130 27 130 38C130 49 121 58 106 58C87 58 77 38 71 38C65 38 55 58 36 58Z" stroke="url(#infGrad)" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h1 class="welcome-title">INFINITY S</h1>
+        <div class="welcome-version">الإصدار السابع — بيئة المستقبل المستقلة</div>
+        <p class="welcome-sub">نظام رقمي تفاعلي بواجهة فضائية مستقلة، مصمم ليعمل بكفاءة عالية على الكمبيوتر والآيفون دون استنزاف الموارد.</p>
+
+        <div class="principles-row">
+          <span class="principle-chip">السرعة</span>
+          <span class="principle-chip">المستقبل</span>
+          <span class="principle-chip">الاستقرار</span>
+          <span class="principle-chip">التصميم العصري</span>
+        </div>
+
+        <button class="welcome-cta" type="button" onclick="enterWorkspace()">
+          <span>الدخول إلى النظام</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        </button>
+
+        <div class="welcome-founder">المؤسس وصاحب الرؤية: محي الدين · نموذج بصري تجريبي</div>
+      </section>
+
+      <!-- ================= ORBITAL TOP BAR ================= -->
+      <nav class="orbital-topbar" aria-label="الشريط المداري العلوي">
+        <div class="top-capsule">
+          <svg width="20" height="12" viewBox="0 0 60 32" fill="none">
+            <path d="M15 26C9 26 5 21.5 5 16C5 10.5 9 6 15 6C23 6 27 16 30 16C33 16 37 6 45 6C51 6 55 10.5 55 16C55 21.5 51 26 45 26C37 26 33 16 30 16C27 16 23 26 15 26Z" stroke="var(--accent-main)" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+          <span class="top-brand-name">INFINITY S</span>
+          <span class="top-ver">7.0</span>
+        </div>
+
+        <div class="top-capsule">
+          <span class="status-dot" id="topStatusDot"></span>
+          <span id="topModeText" class="top-capsule-hide-sm top-capsule-hide-ios">وضع متوازن</span>
+          <span class="top-capsule-hide-sm top-capsule-hide-ios" style="color:var(--border-subtle)">|</span>
+          <span class="tabular" id="topClock">--:--</span>
+          <button class="top-action-btn" type="button" onclick="togglePulseHub()" title="فتح Infinity Pulse" aria-label="فتح Infinity Pulse">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- ================= 2. HOME WORKSPACE + 3. INFINITY CORE + 5. COMMAND BAR ================= -->
+      <section class="workspace" id="workspace">
+
+        <!-- 3. Infinity Core -->
+        <div class="core-stage">
+          <button class="core-button" type="button" onclick="openApp('core')" aria-label="نواة Infinity Core">
+            <div class="core-ambient"></div>
+            <svg class="core-ring-svg" viewBox="0 0 160 160" fill="none">
+              <circle cx="80" cy="80" r="74" stroke="rgba(148,197,255,0.12)" stroke-width="1"/>
+              <g class="core-ring-spin">
+                <circle cx="80" cy="80" r="66" stroke="var(--accent-main)" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="36 18 8 24"/>
+                <circle cx="80" cy="14" r="3" fill="var(--accent-main)"/>
+              </g>
+              <g class="core-ring-spin-rev">
+                <circle cx="80" cy="80" r="54" stroke="var(--accent-secondary)" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="22 14"/>
+              </g>
+            </svg>
+            <div class="core-center-disc">
+              <svg width="42" height="24" viewBox="0 0 60 32" fill="none">
+                <path d="M15 26C9 26 5 21.5 5 16C5 10.5 9 6 15 6C23 6 27 16 30 16C33 16 37 6 45 6C51 6 55 10.5 55 16C55 21.5 51 26 45 26C37 26 33 16 30 16C27 16 23 26 15 26Z" stroke="var(--accent-main)" stroke-width="3.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </button>
+
+          <div class="core-greeting">
+            <h1>مرحبًا يا محي الدين</h1>
+            <p id="coreSubtitle">نواة Infinity Core مستقرة وجاهزة لتنفيذ أوامرك</p>
+          </div>
+        </div>
+
+        <!-- 5. Smart Command Bar -->
+        <div class="command-portal" id="commandPortal">
+          <div class="command-input-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-main)" stroke-width="1.8" style="flex-shrink:0"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="commandInput" class="command-input" type="text" placeholder="ابحث أو اكتب أمرًا فوريًا..." autocomplete="off" />
+            <span class="kbd-hint">Ctrl K</span>
+          </div>
+          <div class="command-results hidden" id="commandResults"></div>
+        </div>
+
+        <!-- Original Orbital Module Cards -->
+        <div class="modules-grid" aria-label="الوحدات الأساسية">
+          <button class="module-card" type="button" onclick="openApp('files')">
+            <span class="module-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+            </span>
+            <strong>مساحة الملفات</strong>
+            <small>مجلدات وملفات منظّمة</small>
+          </button>
+
+          <button class="module-card" type="button" onclick="openApp('assistant')">
+            <span class="module-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>
+            </span>
+            <strong>المساعد الذكي</strong>
+            <small>أوامر فورية داخل النظام</small>
+          </button>
+
+          <button class="module-card" type="button" onclick="openApp('notes')">
+            <span class="module-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg>
+            </span>
+            <strong>المفكرة</strong>
+            <small>تدوين سريع وحفظ فوري</small>
+          </button>
+
+          <button class="module-card" type="button" onclick="openApp('settings')">
+            <span class="module-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.6 1.6 0 0 0-1.5 1Z"/></svg>
+            </span>
+            <strong>التخصيص والأداء</strong>
+            <small>ألوان، إضاءة، وطاقة</small>
+          </button>
+        </div>
+
+        <!-- iPhone dedicated quick status strip -->
+        <div class="ios-quick-row">
+          <div class="ios-stat-card">
+            <span>حالة النواة</span>
+            <strong id="iosPerfVal">متوازن · 60Hz</strong>
+          </div>
+          <div class="ios-stat-card">
+            <span>البيانات الحالية</span>
+            <strong>محلية · جاهزة للسحابة</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 6. WINDOWS LAYER ================= -->
+      <div class="windows-layer" id="windowsLayer"></div>
+
+      <!-- ================= ORBITAL RAIL (Unified Desktop & iOS Navigation) ================= -->
+      <nav class="orbital-rail" id="orbitalRail" aria-label="شريط الوصول المداري"></nav>
+
+      <!-- ================= 4. INFINITY PULSE (Smart Draggable Control Core) ================= -->
+      <button class="pulse-orb" id="pulseOrb" type="button" aria-label="نواة Infinity Pulse للتحكم الذكي">
+        <span class="pulse-ring"></span>
+        <svg width="26" height="15" viewBox="0 0 60 32" fill="none">
+          <path d="M15 26C9 26 5 21.5 5 16C5 10.5 9 6 15 6C23 6 27 16 30 16C33 16 37 6 45 6C51 6 55 10.5 55 16C55 21.5 51 26 45 26C37 26 33 16 30 16C27 16 23 26 15 26Z" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+        </svg>
+        <span class="pulse-badge" id="pulseBadge">2</span>
+      </button>
+
+      <aside class="pulse-hub closed" id="pulseHub" aria-label="لوحة Infinity Pulse">
+        <div class="pulse-hub-head">
+          <strong>∞ INFINITY PULSE</strong>
+          <button class="win-btn" type="button" onclick="togglePulseHub(false)" aria-label="إغلاق">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="pulse-grid">
+          <button class="pulse-tile" type="button" onclick="openApp('assistant');togglePulseHub(false)">
+            <span class="pulse-tile-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg></span>
+            <div><strong>المساعد</strong><small>أوامر ذكية</small></div>
+          </button>
+
+          <button class="pulse-tile" type="button" onclick="focusCommandBar();togglePulseHub(false)">
+            <span class="pulse-tile-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+            <div><strong>البحث والأوامر</strong><small>وصول فوري</small></div>
+          </button>
+
+          <button class="pulse-tile" type="button" onclick="openApp('files');togglePulseHub(false)">
+            <span class="pulse-tile-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></span>
+            <div><strong>التطبيقات</strong><small>إدارة النوافذ</small></div>
+          </button>
+
+          <button class="pulse-tile" type="button" onclick="openApp('notifications');togglePulseHub(false)">
+            <span class="pulse-tile-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+            <div><strong>الإشعارات</strong><small id="pulseNotifCount">2 جديدة</small></div>
+          </button>
+
+          <button class="pulse-tile" id="pulseEcoTile" type="button" onclick="toggleEcoMode()">
+            <span class="pulse-tile-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
+            <div><strong>وضع الأداء</strong><small id="pulseEcoLabel">كامل</small></div>
+          </button>
+
+          <button class="pulse-tile" type="button" onclick="openApp('settings');togglePulseHub(false)">
+            <span class="pulse-tile-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span>
+            <div><strong>إعدادات سريعة</strong><small>الألوان والطاقة</small></div>
+          </button>
+        </div>
+
+        <div class="pulse-footer-row">
+          <button class="btn-ghost" type="button" style="flex:1" onclick="minimizeAllWindows();togglePulseHub(false)">تصغير النوافذ</button>
+          <button class="btn-ghost" type="button" style="flex:1" onclick="centerAllWindows();togglePulseHub(false)">ترتيب ذكي</button>
+        </div>
+      </aside>
+
+      <!-- Toast -->
+      <div class="os-toast" id="osToast"></div>
+
+      <!-- Simulated iOS Home Indicator -->
+      <div class="ios-home-bar"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function InfinityS7Prototype() {
+  'use strict';
+
+  const studio = document.getElementById('studio');
+  const frame = document.getElementById('osFrame');
+  const welcomeScreen = document.getElementById('welcomeScreen');
+  const windowsLayer = document.getElementById('windowsLayer');
+  const orbitalRail = document.getElementById('orbitalRail');
+  const cmdInput = document.getElementById('commandInput');
+  const cmdResults = document.getElementById('commandResults');
+  const pulseOrb = document.getElementById('pulseOrb');
+  const pulseHub = document.getElementById('pulseHub');
+  const toastEl = document.getElementById('osToast');
+
+  // Auto-select iPhone layout when viewed on an actual narrow mobile device
+  let deviceMode = window.innerWidth < 680 ? 'iphone' : 'desktop';
+  let ecoMode = false;
+  let accentMode = 'cyan';
+  let topZ = 210;
+  let activeWinId = null;
+  let pulseOpen = false;
+  let selectedCmdIdx = 0;
+
+  // Prototype in-memory data (NO external DB yet, ready for Supabase adapter later)
+  const state = {
+    files: [
+      { id: 'f1', name: 'رؤية_Infinity_S_7.md', kind: 'مستند', size: '4 KB', updated: 'اليوم', content: 'Infinity S 7 — السرعة، المستقبل، الاستقرار، التصميم العصري.\nالمؤسس: محي الدين.\nخطة الربط المستقبلية: طبقة تخزين مجردة تدعم localStorage الآن وSupabase لاحقًا.' },
+      { id: 'f2', name: 'خارطة_الطريق.json', kind: 'إعداد', size: '2 KB', updated: 'اليوم', content: '{\n  "version": "7.0-prototype",\n  "stack": "Vite + TypeScript + React + Tailwind",\n  "future_backend": "Supabase",\n  "branch": "v7-dev"\n}' },
+      { id: 'f3', name: 'أفكار_Infinity_Pulse.txt', kind: 'ملاحظة', size: '1 KB', updated: 'أمس', content: 'نواة تحكم عائمة تضم:\n- المساعد الذكي\n- التطبيقات\n- الإعدادات السريعة\n- البحث والأوامر\n- وضع الأداء\n- الإشعارات\n- التحكم في النوافذ' }
+    ],
+    selectedFileId: 'f1',
+    noteText: 'ملاحظة سريعة:\nهذا النموذج يختبر هوية Infinity S 7 فقط قبل نقل المشروع بالكامل إلى Vite + TypeScript + React + Tailwind على الفرع v7-dev.',
+    notifications: [
+      { id: 'n1', title: 'مرحبًا بك في معاينة Infinity S 7', detail: 'تم تفعيل النواة التفاعلية وInfinity Pulse.', time: 'الآن' },
+      { id: 'n2', title: 'حفظ النسخة 6.6 آمن', detail: 'لم يتم تعديل أو رفع أي ملف في GitHub.', time: 'قبل لحظة' }
+    ],
+    chat: [
+      { role: 'ai', text: 'مرحبًا يا محي الدين! أنا مساعد Infinity S 7 التجريبي. جرّب: «افتح الملفات»، «قلّل المؤثرات»، أو «حوّل لوضع الآيفون».' }
+    ]
+  };
+
+  // Geometric thin-line SVG icons (original Infinity S language — no emojis!)
+  const ICONS = {
+    files: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>',
+    assistant: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg>',
+    notes: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg>',
+    core: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>',
+    settings: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>',
+    notifications: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+    eco: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>',
+    device: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
+    search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+  };
+
+  const APPS = {
+    files: { id: 'files', title: 'مساحة الملفات', short: 'الملفات', w: 560, h: 480 },
+    assistant: { id: 'assistant', title: 'المساعد الذكي', short: 'المساعد', w: 460, h: 430 },
+    notes: { id: 'notes', title: 'المفكرة السريعة', short: 'المفكرة', w: 440, h: 360 },
+    core: { id: 'core', title: 'نواة Infinity Core', short: 'النواة', w: 490, h: 410 },
+    settings: { id: 'settings', title: 'التخصيص والأداء', short: 'التخصيص', w: 470, h: 410 },
+    notifications: { id: 'notifications', title: 'الإشعارات', short: 'الإشعارات', w: 390, h: 350 }
+  };
+
+  const openWindows = {}; // id -> { el, x, y, w, h, minimized, maximized, restore }
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // Minute-synced clock (zero wasteful 1-second polling!)
+  function updateClock() {
+    const now = new Date();
+    const t = now.toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('topClock').textContent = t;
+    const h24 = String(now.getHours()).padStart(2, '0');
+    const m = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('iosClock').textContent = h24 + ':' + m;
+    const msToNextMin = (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 50;
+    setTimeout(updateClock, Math.max(1000, msToNextMin));
+  }
+  updateClock();
+
+  // Welcome Screen controls
+  window.enterWorkspace = () => {
+    welcomeScreen.classList.add('leaving');
+    setTimeout(() => welcomeScreen.classList.add('hidden'), 430);
+    toast('مرحبًا بك في Infinity S 7');
+  };
+
+  window.replayWelcome = () => {
+    welcomeScreen.classList.remove('hidden', 'leaving');
+    togglePulseHub(false);
+  };
+
+  // Device mode switcher (Desktop <-> iPhone)
+  window.setDevice = (mode) => {
+    deviceMode = mode;
+    studio.dataset.device = mode;
+    document.getElementById('btnDesktop').classList.toggle('active', mode === 'desktop');
+    document.getElementById('btnIphone').classList.toggle('active', mode === 'iphone');
+    togglePulseHub(false);
+    // Keep only active window visible cleanly in iPhone mode
+    if (mode === 'iphone' && activeWinId) {
+      Object.keys(openWindows).forEach(id => {
+        if (id !== activeWinId) {
+          openWindows[id].minimized = true;
+          openWindows[id].el.classList.add('minimized');
+        }
+      });
+    }
+    const syncLayout = () => {
+      resetPulsePosition();
+      Object.values(openWindows).forEach(w => clampWindowObj(w));
+      renderRail();
+    };
+    requestAnimationFrame(syncLayout);
+    clearTimeout(window._deviceSyncTimer);
+    window._deviceSyncTimer = setTimeout(syncLayout, 400);
+    toast(mode === 'iphone' ? 'واجهة الآيفون (iOS Touch Sheets)' : 'واجهة سطح المكتب المتقدمة');
+  };
+
+  // Real Eco / Low-Effects Mode
+  window.toggleEcoMode = () => {
+    ecoMode = !ecoMode;
+    studio.dataset.eco = String(ecoMode);
+    document.getElementById('btnEco').classList.toggle('eco-on', ecoMode);
+    document.getElementById('ecoLabel').textContent = ecoMode ? 'المؤثرات: خفيفة' : 'المؤثرات: كاملة';
+    document.getElementById('topModeText').textContent = ecoMode ? 'توفير الطاقة' : 'وضع متوازن';
+    document.getElementById('pulseEcoLabel').textContent = ecoMode ? 'توفير الطاقة' : 'كامل';
+    document.getElementById('pulseEcoTile').classList.toggle('active', ecoMode);
+    document.getElementById('iosPerfVal').textContent = ecoMode ? 'توفير طاقة · Blur: 0' : 'متوازن · 60Hz';
+    document.getElementById('coreSubtitle').textContent = ecoMode
+      ? 'وضع توفير الطاقة نشط — تم تعطيل الضبابية والحركة الخلفية'
+      : 'نواة Infinity Core مستقرة وجاهزة لتنفيذ أوامرك';
+    if (openWindows.core) renderAppContent('core');
+    if (openWindows.settings) renderAppContent('settings');
+    toast(ecoMode ? 'تم تفعيل وضع توفير الطاقة (إيقاف Blur والحركة)' : 'تم استعادة المؤثرات الكاملة');
+  };
+
+  window.setAccent = (accent) => {
+    accentMode = accent;
+    studio.dataset.accent = accent;
+    if (openWindows.settings) renderAppContent('settings');
+    toast(accent === 'cyan' ? 'الإضاءة: سماوي مضيء' : accent === 'blue' ? 'الإضاءة: أزرق كهربائي' : 'الإضاءة: بنفسجي كوني');
+  };
+
+  // Notifications badge sync
+  function syncNotifBadges() {
+    const count = state.notifications.length;
+    const badge = document.getElementById('pulseBadge');
+    badge.textContent = String(count);
+    badge.classList.toggle('hidden', count === 0);
+    document.getElementById('pulseNotifCount').textContent = count ? count + ' جديدة' : 'لا توجد إشعارات';
+  }
+  syncNotifBadges();
+
+  // Orbital Rail renderer
+  function renderRail() {
+    const hasOpenSheet = deviceMode === 'iphone' && Object.values(openWindows).some(w => !w.minimized);
+    studio.classList.toggle('sheet-open', hasOpenSheet);
+    const pinned = deviceMode === 'iphone'
+      ? ['files', 'assistant', 'notes', 'settings']
+      : ['files', 'assistant', 'notes', 'core', 'settings'];
+
+    const runningIds = Object.keys(openWindows);
+    orbitalRail.innerHTML = '';
+
+    pinned.forEach(id => {
+      const app = APPS[id];
+      const w = openWindows[id];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rail-btn' + (w ? ' running' : '') + (activeWinId === id && w && !w.minimized ? ' focused' : '');
+      btn.innerHTML = ICONS[id] + '<span>' + app.short + '</span>';
+      btn.onclick = () => {
+        if (w && !w.minimized && activeWinId === id) {
+          minimizeWindow(id);
+        } else {
+          openApp(id);
+        }
+      };
+      orbitalRail.appendChild(btn);
+    });
+
+    if (deviceMode === 'desktop') {
+      const extras = runningIds.filter(id => !pinned.includes(id));
+      if (extras.length) {
+        const div = document.createElement('div');
+        div.className = 'rail-divider';
+        orbitalRail.appendChild(div);
+        extras.forEach(id => {
+          const w = openWindows[id];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rail-btn running' + (activeWinId === id && !w.minimized ? ' focused' : '');
+          btn.innerHTML = ICONS[id] + '<span>' + APPS[id].short + '</span>';
+          btn.onclick = () => openApp(id);
+          orbitalRail.appendChild(btn);
+        });
+      }
+      const div2 = document.createElement('div');
+      div2.className = 'rail-divider';
+      orbitalRail.appendChild(div2);
+      const searchBtn = document.createElement('button');
+      searchBtn.type = 'button';
+      searchBtn.className = 'rail-btn';
+      searchBtn.title = 'شريط الأوامر الذكي (Ctrl+K)';
+      searchBtn.innerHTML = ICONS.search;
+      searchBtn.onclick = focusCommandBar;
+      orbitalRail.appendChild(searchBtn);
+    }
+  }
+
+  // =========================================================
+  // WINDOW ENGINE (GPU translate3d on Desktop, Glass Sheet on iPhone)
+  // =========================================================
+  function applyWinTransform(w) {
+    w.el.style.width = w.w + 'px';
+    w.el.style.height = w.h + 'px';
+    w.el.style.transform = `translate3d(${Math.round(w.x)}px, ${Math.round(w.y)}px, 0)`;
+  }
+
+  function clampWindowObj(w) {
+    if (w.maximized || deviceMode === 'iphone') return;
+    const fw = frame.clientWidth || 800;
+    const fh = frame.clientHeight || 600;
+    w.w = Math.max(290, Math.min(fw - 24, w.w));
+    w.h = Math.max(240, Math.min(fh - 140, w.h));
+    w.x = Math.max(8, Math.min(fw - w.w - 8, w.x));
+    w.y = Math.max(62, Math.min(fh - w.h - 74, w.y));
+    applyWinTransform(w);
+  }
+
+  function focusWindow(id) {
+    const w = openWindows[id];
+    if (!w) return;
+    Object.values(openWindows).forEach(item => item.el.classList.remove('active'));
+    w.el.style.zIndex = String(++topZ);
+    w.el.classList.add('active');
+    activeWinId = id;
+    renderRail();
+  }
+
+  window.openApp = (id) => {
+    const meta = APPS[id];
+    if (!meta) return;
+    if (!welcomeScreen.classList.contains('hidden')) {
+      window.enterWorkspace();
+    }
+
+    if (deviceMode === 'iphone') {
+      // Single-focus smooth glass sheet on iOS
+      Object.keys(openWindows).forEach(other => {
+        if (other !== id) {
+          openWindows[other].minimized = true;
+          openWindows[other].el.classList.add('minimized');
+        }
+      });
+    }
+
+    if (openWindows[id]) {
+      const w = openWindows[id];
+      w.minimized = false;
+      w.el.classList.remove('minimized');
+      clampWindowObj(w);
+      focusWindow(id);
+      renderAppContent(id);
+      return;
+    }
+
+    const fw = frame.clientWidth || 900;
+    const fh = frame.clientHeight || 640;
+    const offset = Object.keys(openWindows).length * 24;
+    const width = Math.min(meta.w, fw - 32);
+    const height = Math.min(meta.h, fh - 150);
+    const x = Math.max(12, Math.round((fw - width) / 2) - offset + 12);
+    const y = Math.max(66, Math.round((fh - height) / 2) - 10 + offset);
+
+    const el = document.createElement('article');
+    el.className = 'os-window';
+    el.dataset.app = id;
+    el.innerHTML = `
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <header class="win-header">
+        <div class="win-title">
+          <span class="win-title-icon">${ICONS[id]}</span>
+          <span>${meta.title}</span>
+        </div>
+        <div class="win-controls">
+          <button class="win-btn desktop-only" type="button" data-act="min" title="تصغير">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/></svg>
+          </button>
+          <button class="win-btn desktop-only" type="button" data-act="max" title="تكبير أو استعادة">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg>
+          </button>
+          <button class="win-btn close" type="button" data-act="close" title="إغلاق">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="win-body" id="win-body-${id}"></div>
+      <div class="win-resize" aria-label="تغيير الحجم"></div>
+    `;
+
+    const winObj = { el, x, y, w: width, h: height, minimized: false, maximized: false, restore: null };
+    openWindows[id] = winObj;
+    windowsLayer.appendChild(el);
+    applyWinTransform(winObj);
+
+    // Events
+    el.addEventListener('pointerdown', () => focusWindow(id));
+    el.querySelectorAll('[data-act]').forEach(btn => {
+      btn.addEventListener('pointerdown', e => e.stopPropagation());
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const act = btn.dataset.act;
+        if (act === 'close') closeWindow(id);
+        if (act === 'min') minimizeWindow(id);
+        if (act === 'max') toggleMaximizeWindow(id);
+      });
+    });
+
+    attachDrag(winObj);
+    attachResize(winObj);
+    focusWindow(id);
+    renderAppContent(id);
+  };
+
+  function closeWindow(id) {
+    const w = openWindows[id];
+    if (!w) return;
+    w.el.remove();
+    delete openWindows[id];
+    if (activeWinId === id) activeWinId = null;
+    const rest = Object.keys(openWindows).filter(k => !openWindows[k].minimized);
+    if (rest.length) focusWindow(rest[rest.length - 1]);
+    renderRail();
+  }
+
+  function minimizeWindow(id) {
+    const w = openWindows[id];
+    if (!w) return;
+    w.minimized = true;
+    w.el.classList.add('minimized');
+    if (activeWinId === id) activeWinId = null;
+    renderRail();
+  }
+
+  function toggleMaximizeWindow(id) {
+    const w = openWindows[id];
+    if (!w || deviceMode === 'iphone') return;
+    if (!w.maximized) {
+      w.restore = { x: w.x, y: w.y, w: w.w, h: w.h };
+      w.maximized = true;
+      w.el.classList.add('maximized');
+    } else {
+      w.maximized = false;
+      w.el.classList.remove('maximized');
+      if (w.restore) {
+        w.x = w.restore.x; w.y = w.restore.y; w.w = w.restore.w; w.h = w.restore.h;
+      }
+      clampWindowObj(w);
+    }
+    focusWindow(id);
+  }
+
+  window.minimizeAllWindows = () => {
+    Object.keys(openWindows).forEach(minimizeWindow);
+    toast('تم تصغير جميع النوافذ');
+  };
+
+  window.centerAllWindows = () => {
+    const ids = Object.keys(openWindows);
+    if (!ids.length) { toast('لا توجد نوافذ مفتوحة'); return; }
+    const fw = frame.clientWidth || 900;
+    const fh = frame.clientHeight || 640;
+    ids.forEach((id, i) => {
+      const w = openWindows[id];
+      w.minimized = false;
+      w.maximized = false;
+      w.el.classList.remove('minimized', 'maximized');
+      w.x = Math.max(18, Math.round((fw - w.w) / 2) + (i - (ids.length - 1) / 2) * 32);
+      w.y = Math.max(68, Math.round((fh - w.h) / 2) - 8 + (i - (ids.length - 1) / 2) * 20);
+      clampWindowObj(w);
+    });
+    focusWindow(ids[ids.length - 1]);
+    toast('تم ترتيب النوافذ');
+  };
+
+  function attachDrag(winObj) {
+    const header = winObj.el.querySelector('.win-header');
+    let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0, pid = null;
+    header.addEventListener('pointerdown', e => {
+      if (deviceMode === 'iphone' || winObj.maximized || e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true; pid = e.pointerId;
+      sx = e.clientX; sy = e.clientY; ox = winObj.x; oy = winObj.y;
+      try { header.setPointerCapture(pid); } catch (_) {}
+    });
+    header.addEventListener('pointermove', e => {
+      if (!dragging || e.pointerId !== pid) return;
+      winObj.x = ox + (e.clientX - sx);
+      winObj.y = oy + (e.clientY - sy);
+      clampWindowObj(winObj);
+    });
+    const end = e => { if (e.pointerId === pid) { dragging = false; pid = null; } };
+    header.addEventListener('pointerup', end);
+    header.addEventListener('pointercancel', end);
+  }
+
+  function attachResize(winObj) {
+    const handle = winObj.el.querySelector('.win-resize');
+    let active = false, sx = 0, sy = 0, sw = 0, sh = 0, ox = 0, pid = null;
+    handle.addEventListener('pointerdown', e => {
+      if (deviceMode === 'iphone' || winObj.maximized) return;
+      e.preventDefault(); e.stopPropagation();
+      active = true; pid = e.pointerId;
+      sx = e.clientX; sy = e.clientY; sw = winObj.w; sh = winObj.h; ox = winObj.x;
+      try { handle.setPointerCapture(pid); } catch (_) {}
+    });
+    handle.addEventListener('pointermove', e => {
+      if (!active || e.pointerId !== pid) return;
+      const dx = sx - e.clientX;
+      const dy = e.clientY - sy;
+      const newW = Math.max(290, sw + dx);
+      winObj.x = ox - (newW - sw);
+      winObj.w = newW;
+      winObj.h = Math.max(240, sh + dy);
+      clampWindowObj(winObj);
+    });
+    const end = e => { if (e.pointerId === pid) { active = false; pid = null; } };
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
+  }
+
+  // =========================================================
+  // DEMO APP CONTENTS
+  // =========================================================
+  function renderAppContent(id) {
+    const body = document.getElementById('win-body-' + id);
+    if (!body) return;
+
+    if (id === 'files') {
+      const selected = state.files.find(f => f.id === state.selectedFileId) || state.files[0];
+      body.innerHTML = `
+        <div class="app-section-label">تخزين تجريبي محلي — جاهز لاحقًا لطبقة Supabase Storage</div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          <input class="app-input" id="newFileInput" placeholder="اسم ملف جديد (مثال: فكرة.md)" style="flex:1;min-width:160px" />
+          <button class="btn-primary" type="button" id="addFileBtn">إضافة ملف</button>
+        </div>
+        <div id="filesList">
+          ${state.files.map(f => `
+            <div class="file-row ${selected && f.id === selected.id ? 'selected' : ''}" data-fid="${f.id}">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                <span style="color:var(--accent-main);display:flex">${ICONS.files}</span>
+                <div style="min-width:0">
+                  <strong style="display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHTML(f.name)}</strong>
+                  <small style="color:var(--text-muted);font-size:11px">${escapeHTML(f.kind)} · ${f.size} · ${f.updated}</small>
+                </div>
+              </div>
+              <span class="cmd-tag">معاينة</span>
+            </div>
+          `).join('')}
+        </div>
+        ${selected ? `
+          <div class="glass-panel" style="margin-top:12px;margin-bottom:0">
+            <div class="app-section-label" style="color:var(--accent-main)">معاينة: ${escapeHTML(selected.name)}</div>
+            <pre style="white-space:pre-wrap;font-family:var(--font-ar);font-size:12.5px;color:var(--text-secondary);line-height:1.7">${escapeHTML(selected.content)}</pre>
+          </div>` : ''}
+      `;
+      body.querySelectorAll('.file-row').forEach(row => {
+        row.onclick = () => {
+          state.selectedFileId = row.dataset.fid;
+          renderAppContent('files');
+        };
+      });
+      const add = () => {
+        const inp = document.getElementById('newFileInput');
+        const name = inp.value.trim();
+        if (!name) return;
+        const fid = 'f' + Date.now();
+        state.files.unshift({ id: fid, name, kind: 'مستند', size: '1 KB', updated: 'الآن', content: 'تم إنشاء هذا الملف داخل النموذج التجريبي لـ Infinity S 7.' });
+        state.selectedFileId = fid;
+        renderAppContent('files');
+        toast('تمت إضافة الملف تجريبيًا');
+      };
+      document.getElementById('addFileBtn').onclick = add;
+      document.getElementById('newFileInput').onkeydown = e => { if (e.key === 'Enter') add(); };
+    }
+
+    if (id === 'assistant') {
+      body.innerHTML = `
+        <div class="app-section-label">نموذج مساعد ذكي مدمج (الربط الفعلي بواجهة AI آمنة في المرحلة 5)</div>
+        <div class="glass-panel" style="min-height:200px;max-height:240px;overflow-y:auto" id="chatBox">
+          ${state.chat.map(m => `<div class="chat-msg ${m.role}">${escapeHTML(m.text)}</div>`).join('')}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+          <button class="btn-ghost" type="button" data-prompt="افتح الملفات">افتح الملفات</button>
+          <button class="btn-ghost" type="button" data-prompt="فعّل وضع الطاقة">وضع الطاقة</button>
+          <button class="btn-ghost" type="button" data-prompt="جرّب واجهة الآيفون">واجهة الآيفون</button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <input class="app-input" id="chatInput" placeholder="اكتب أمرك للمساعد..." />
+          <button class="btn-primary" type="button" id="chatSend">إرسال</button>
+        </div>
+      `;
+      const box = document.getElementById('chatBox');
+      box.scrollTop = box.scrollHeight;
+      const send = (forced) => {
+        const inp = document.getElementById('chatInput');
+        const q = (forced || inp.value).trim();
+        if (!q) return;
+        state.chat.push({ role: 'user', text: q });
+        let reply = 'وصلني طلبك! في النسخة المتكاملة سيتصل المساعد بواجهة ذكاء اصطناعي آمنة لتنفيذ مهام أوسع.';
+        if (q.includes('ملف')) { reply = 'تم فتح مساحة الملفات لك.'; setTimeout(() => openApp('files'), 180); }
+        else if (q.includes('طاقة') || q.includes('مؤثرات')) { toggleEcoMode(); reply = ecoMode ? 'تم تفعيل وضع توفير الطاقة وإيقاف الضبابية.' : 'تمت إعادة المؤثرات الكاملة.'; }
+        else if (q.includes('آيفون') || q.includes('هاتف')) { setDevice('iphone'); reply = 'تم التبديل إلى واجهة الآيفون.'; }
+        else if (q.includes('كمبيوتر')) { setDevice('desktop'); reply = 'تم التبديل إلى واجهة سطح المكتب.'; }
+        state.chat.push({ role: 'ai', text: reply });
+        renderAppContent('assistant');
+      };
+      document.getElementById('chatSend').onclick = () => send();
+      document.getElementById('chatInput').onkeydown = e => { if (e.key === 'Enter') send(); };
+      body.querySelectorAll('[data-prompt]').forEach(b => { b.onclick = () => send(b.dataset.prompt); });
+    }
+
+    if (id === 'notes') {
+      body.innerHTML = `
+        <div class="app-section-label">تدوين سريع — حفظ فوري داخل الذاكرة المؤقتة للنموذج</div>
+        <textarea class="app-textarea" id="noteArea">${escapeHTML(state.noteText)}</textarea>
+        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--text-muted)">
+          <span id="noteCount">${state.noteText.length} حرف</span>
+          <span style="color:var(--ok)">تم الحفظ تلقائيًا</span>
+        </div>
+      `;
+      document.getElementById('noteArea').oninput = e => {
+        state.noteText = e.target.value;
+        document.getElementById('noteCount').textContent = state.noteText.length + ' حرف';
+      };
+    }
+
+    if (id === 'core') {
+      const openCount = Object.keys(openWindows).length;
+      body.innerHTML = `
+        <div class="stats-2">
+          <div class="stat-tile"><span>ضبابية الزجاج (Blur)</span><strong style="color:${ecoMode ? 'var(--ok)' : 'var(--accent-main)'}">${ecoMode ? '0px' : '22px'}</strong></div>
+          <div class="stat-tile"><span>النوافذ النشطة</span><strong>${openCount}</strong></div>
+          <div class="stat-tile"><span>وضع العرض</span><strong style="font-size:15px;font-family:var(--font-ar)">${deviceMode === 'iphone' ? 'آيفون iOS' : 'كمبيوتر'}</strong></div>
+          <div class="stat-tile"><span>حالة البيانات</span><strong style="font-size:15px;font-family:var(--font-ar);color:var(--ok)">محلي آمن</strong></div>
+        </div>
+        <div class="glass-panel">
+          <div class="app-section-label">بنية Infinity S 7 المستهدفة</div>
+          <p style="font-size:13px;color:var(--text-secondary);line-height:1.7">
+            • <strong>الإصدار 6.6:</strong> محفوظ بالكامل دون أي حذف.<br>
+            • <strong>فرع التطوير:</strong> <span class="tech">v7-dev</span> (Vite + TypeScript + React + Tailwind).<br>
+            • <strong>المؤثرات:</strong> قابلة للتعطيل بالكامل لحماية بطارية الآيفون.<br>
+            • <strong>المستقبل:</strong> جاهز للربط بطبقة <span class="tech">Supabase</span> دون إعادة كتابة الواجهات.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-primary" type="button" onclick="toggleEcoMode()">${ecoMode ? 'تفعيل المؤثرات الكاملة' : 'تفعيل وضع توفير الطاقة'}</button>
+          <button class="btn-ghost" type="button" onclick="openApp('settings')">التخصيص</button>
+        </div>
+      `;
+    }
+
+    if (id === 'settings') {
+      body.innerHTML = `
+        <div class="glass-panel">
+          <div class="app-section-label">لون الإضاءة الأساسي</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-ghost ${accentMode === 'cyan' ? 'active' : ''}" type="button" onclick="setAccent('cyan')">سماوي مضيء</button>
+            <button class="btn-ghost ${accentMode === 'blue' ? 'active' : ''}" type="button" onclick="setAccent('blue')">أزرق كهربائي</button>
+            <button class="btn-ghost ${accentMode === 'violet' ? 'active' : ''}" type="button" onclick="setAccent('violet')">بنفسجي إضافي</button>
+          </div>
+        </div>
+        <div class="glass-panel">
+          <div class="app-section-label">الأداء وتوفير الطاقة (مهم للآيفون)</div>
+          <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:10px">يُوقف ضبابية الزجاج الثقيلة والحركة الخلفية فورًا لتقليل استهلاك GPU والبطارية.</p>
+          <button class="btn-primary" type="button" onclick="toggleEcoMode()">${ecoMode ? 'العودة إلى المؤثرات الكاملة' : 'تفعيل وضع تقليل المؤثرات'}</button>
+        </div>
+        <div class="glass-panel" style="margin-bottom:0">
+          <div class="app-section-label">تجربة الجهاز</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-ghost ${deviceMode === 'desktop' ? 'active' : ''}" type="button" onclick="setDevice('desktop')">كمبيوتر (نوافذ)</button>
+            <button class="btn-ghost ${deviceMode === 'iphone' ? 'active' : ''}" type="button" onclick="setDevice('iphone')">آيفون (Glass Sheets)</button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (id === 'notifications') {
+      body.innerHTML = state.notifications.length
+        ? state.notifications.map(n => `
+            <div class="glass-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                <strong style="font-size:13px">${escapeHTML(n.title)}</strong>
+                <small style="color:var(--text-muted);font-size:11px">${n.time}</small>
+              </div>
+              <p style="font-size:12.5px;color:var(--text-secondary)">${escapeHTML(n.detail)}</p>
+            </div>
+          `).join('') + `<button class="btn-ghost" type="button" id="clearNotifBtn">مسح الإشعارات</button>`
+        : `<p style="color:var(--text-muted);font-size:13px;text-align:center;padding:28px 0">لا توجد إشعارات جديدة.</p>`;
+      const clr = document.getElementById('clearNotifBtn');
+      if (clr) clr.onclick = () => {
+        state.notifications = [];
+        syncNotifBadges();
+        renderAppContent('notifications');
+      };
+    }
+  }
+
+  // =========================================================
+  // SMART COMMAND BAR
+  // =========================================================
+  const COMMANDS = [
+    { key: 'files', title: 'فتح مساحة الملفات', sub: 'استعراض وإضافة ملفات تجريبية', tag: 'تطبيق', icon: 'files', run: () => openApp('files') },
+    { key: 'assistant', title: 'تشغيل المساعد الذكي', sub: 'تنفيذ أوامر فورية داخل النظام', tag: 'ذكاء', icon: 'assistant', run: () => openApp('assistant') },
+    { key: 'notes', title: 'فتح المفكرة السريعة', sub: 'تدوين سريع بحفظ فوري', tag: 'تطبيق', icon: 'notes', run: () => openApp('notes') },
+    { key: 'core', title: 'فحص نواة Infinity Core', sub: 'عرض الأداء وحالة المؤثرات والنظام', tag: 'النظام', icon: 'core', run: () => openApp('core') },
+    { key: 'eco', title: 'تبديل وضع توفير الطاقة', sub: 'تقليل الضبابية والحركة لحماية البطارية', tag: 'أداء', icon: 'eco', run: () => toggleEcoMode() },
+    { key: 'settings', title: 'التخصيص والألوان', sub: 'تغيير الإضاءة الزرقاء / السماوية / البنفسجية', tag: 'مظهر', icon: 'settings', run: () => openApp('settings') },
+    { key: 'iphone', title: 'معاينة واجهة الآيفون', sub: 'أوراق زجاجية مخصصة للمس وiOS', tag: 'جهاز', icon: 'device', run: () => setDevice('iphone') },
+    { key: 'desktop', title: 'معاينة واجهة الكمبيوتر', sub: 'نوافذ متعددة المهام وسحب 60fps', tag: 'جهاز', icon: 'device', run: () => setDevice('desktop') },
+    { key: 'welcome', title: 'إعادة عرض شاشة الترحيب', sub: 'تجربة شعار Infinity S 7 المتحرك', tag: 'عرض', icon: 'core', run: () => replayWelcome() }
+  ];
+
+  let filteredCommands = COMMANDS;
+
+  function renderCommandResults(q) {
+    const query = q.trim().toLowerCase();
+    filteredCommands = query
+      ? COMMANDS.filter(c => (c.title + ' ' + c.sub + ' ' + c.tag + ' ' + c.key).toLowerCase().includes(query))
+      : COMMANDS.slice(0, 5);
+    selectedCmdIdx = 0;
+
+    if (!filteredCommands.length) {
+      cmdResults.innerHTML = '<div style="padding:14px;text-align:center;font-size:12.5px;color:var(--text-muted)">لا توجد أوامر مطابقة. جرّب: ملفات، طاقة، آيفون.</div>';
+      cmdResults.classList.remove('hidden');
+      return;
+    }
+
+    cmdResults.innerHTML = filteredCommands.map((c, idx) => `
+      <button type="button" class="cmd-item ${idx === selectedCmdIdx ? 'selected' : ''}" data-idx="${idx}">
+        <div class="cmd-item-main">
+          <span class="cmd-item-icon">${ICONS[c.icon]}</span>
+          <div><strong>${c.title}</strong><small>${c.sub}</small></div>
+        </div>
+        <span class="cmd-tag">${c.tag}</span>
+      </button>
+    `).join('');
+    cmdResults.classList.remove('hidden');
+    cmdResults.querySelectorAll('.cmd-item').forEach(btn => {
+      btn.onclick = () => runCommand(Number(btn.dataset.idx));
+    });
+  }
+
+  function runCommand(idx) {
+    const cmd = filteredCommands[idx];
+    if (!cmd) return;
+    cmdResults.classList.add('hidden');
+    cmdInput.value = '';
+    cmdInput.blur();
+    cmd.run();
+  }
+
+  window.focusCommandBar = () => {
+    if (!welcomeScreen.classList.contains('hidden')) window.enterWorkspace();
+    if (deviceMode === 'iphone' && activeWinId) minimizeWindow(activeWinId);
+    setTimeout(() => {
+      cmdInput.focus();
+      renderCommandResults(cmdInput.value);
+    }, 60);
+  };
+
+  cmdInput.addEventListener('focus', () => renderCommandResults(cmdInput.value));
+  cmdInput.addEventListener('input', () => renderCommandResults(cmdInput.value));
+  cmdInput.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      selectedCmdIdx = (selectedCmdIdx + 1) % Math.max(1, filteredCommands.length);
+      cmdResults.querySelectorAll('.cmd-item').forEach((el, i) => el.classList.toggle('selected', i === selectedCmdIdx));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      selectedCmdIdx = (selectedCmdIdx - 1 + filteredCommands.length) % Math.max(1, filteredCommands.length);
+      cmdResults.querySelectorAll('.cmd-item').forEach((el, i) => el.classList.toggle('selected', i === selectedCmdIdx));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      runCommand(selectedCmdIdx);
+    } else if (e.key === 'Escape') {
+      cmdResults.classList.add('hidden');
+      cmdInput.blur();
+    }
+  });
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#commandPortal')) cmdResults.classList.add('hidden');
+    if (pulseOpen && !e.target.closest('#pulseHub') && !e.target.closest('#pulseOrb')) togglePulseHub(false);
+  });
+
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      focusCommandBar();
+    }
+  });
+
+  // =========================================================
+  // INFINITY PULSE (Draggable smart orb + smartly positioned hub)
+  // =========================================================
+  let pulseX = 0, pulseY = 0;
+
+  function resetPulsePosition() {
+    const fw = frame.clientWidth || 800;
+    const fh = frame.clientHeight || 600;
+    if (deviceMode === 'iphone') {
+      pulseX = fw - 66;
+      pulseY = 102;
+    } else {
+      pulseX = fw - 74;
+      pulseY = fh - 134;
+    }
+    clampPulse();
+  }
+
+  function clampPulse() {
+    const fw = frame.clientWidth || 800;
+    const fh = frame.clientHeight || 600;
+    const size = deviceMode === 'iphone' ? 48 : 58;
+    pulseX = Math.max(12, Math.min(fw - size - 12, pulseX));
+    pulseY = Math.max(deviceMode === 'iphone' ? 96 : 64, Math.min(fh - (deviceMode === 'iphone' ? 140 : 82), pulseY));
+    pulseOrb.style.transform = `translate3d(${Math.round(pulseX)}px, ${Math.round(pulseY)}px, 0)`;
+    positionPulseHub();
+  }
+
+  function positionPulseHub() {
+    const fw = frame.clientWidth || 800;
+    const fh = frame.clientHeight || 600;
+    const hubW = Math.min(328, fw - 28);
+    const hubH = 310;
+    let left = pulseX + 29 - hubW / 2;
+    left = Math.max(14, Math.min(fw - hubW - 14, left));
+    let top = pulseY - hubH - 14;
+    if (top < 64) top = Math.min(fh - hubH - 20, pulseY + 72);
+    pulseHub.style.left = Math.round(left) + 'px';
+    pulseHub.style.top = Math.round(top) + 'px';
+  }
+
+  window.togglePulseHub = (force) => {
+    pulseOpen = typeof force === 'boolean' ? force : !pulseOpen;
+    if (pulseOpen) positionPulseHub();
+    pulseHub.classList.toggle('closed', !pulseOpen);
+  };
+
+  let pDrag = false, pMoved = false, psx = 0, psy = 0, pox = 0, poy = 0, ppid = null;
+  pulseOrb.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    pDrag = true; pMoved = false; ppid = e.pointerId;
+    psx = e.clientX; psy = e.clientY; pox = pulseX; poy = pulseY;
+    try { pulseOrb.setPointerCapture(ppid); } catch (_) {}
+  });
+  pulseOrb.addEventListener('pointermove', e => {
+    if (!pDrag || e.pointerId !== ppid) return;
+    const dx = e.clientX - psx, dy = e.clientY - psy;
+    if (Math.abs(dx) + Math.abs(dy) > 5) pMoved = true;
+    pulseX = pox + dx; pulseY = poy + dy;
+    clampPulse();
+  });
+  const endPulse = e => {
+    if (e.pointerId !== ppid) return;
+    pDrag = false; ppid = null;
+    if (!pMoved) togglePulseHub();
+  };
+  pulseOrb.addEventListener('pointerup', endPulse);
+  pulseOrb.addEventListener('pointercancel', endPulse);
+
+  window.addEventListener('resize', () => {
+    clampPulse();
+    Object.values(openWindows).forEach(clampWindowObj);
+  });
+
+  // Init
+  studio.dataset.device = deviceMode;
+  document.getElementById('btnDesktop').classList.toggle('active', deviceMode === 'desktop');
+  document.getElementById('btnIphone').classList.toggle('active', deviceMode === 'iphone');
+  renderRail();
+  resetPulsePosition();
+})();
+</script>
+</body>
+</html>
